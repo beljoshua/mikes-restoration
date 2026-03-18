@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mike's Restoration Cleaning | Houma, LA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #112240;
+      --blue: #1a4a8a;
+      --cyan: #38bdf8;
+      --white: #f8faff;
+      --gray: #8a9bb5;
+      --light: #e8eef8;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: rgba(10,22,40,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56,189,248,0.12);
+      padding: 14px 48px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; }
+    .nav-logo span { color: var(--cyan); }
+    .nav-cta {
+      background: var(--cyan); color: var(--navy); padding: 10px 24px; border-radius: 3px;
+      text-decoration: none; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.04em;
+      text-transform: uppercase; transition: all 0.2s;
+    }
+    .nav-cta:hover { background: var(--white); transform: translateY(-1px); }
+
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 120px 48px 80px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(26,74,138,0.4) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(56,189,248,0.15) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: linear-gradient(rgba(56,189,248,1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,1) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3);
+      color: var(--cyan); padding: 6px 16px; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px;
+    }
+    .hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 8vw, 6.5rem);
+      line-height: 0.95; letter-spacing: 0.02em; margin-bottom: 24px;
+    }
+    .hero h1 .accent { color: var(--cyan); display: block; }
+    .hero p { font-size: 1.1rem; line-height: 1.75; color: rgba(248,250,255,0.7); max-width: 500px; margin-bottom: 44px; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--cyan); color: var(--navy); padding: 16px 36px; border-radius: 3px;
+      text-decoration: none; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em;
+      text-transform: uppercase; transition: all 0.2s;
+    }
+    .btn-primary:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(56,189,248,0.3); }
+    .btn-ghost {
+      border: 1.5px solid rgba(56,189,248,0.4); color: var(--cyan); padding: 16px 36px;
+      border-radius: 3px; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      letter-spacing: 0.04em; text-transform: uppercase; transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); background: rgba(56,189,248,0.08); }
+
+    .stats {
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(56,189,248,0.1); border-bottom: 1px solid rgba(56,189,248,0.1);
+      padding: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 40px; text-align: center;
+    }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: var(--cyan); line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+
+    .section { padding: 100px 48px; }
+    .section-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 12px; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem,5vw,4rem); letter-spacing: 0.03em; line-height: 1; margin-bottom: 16px; }
+    .section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 480px; margin-bottom: 60px; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 2px; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.12);
+    }
+    .service-card {
+      background: var(--navy); padding: 40px 36px; transition: background 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--cyan); transition: width 0.4s; }
+    .service-card:hover { background: var(--navy-mid); }
+    .service-card:hover::after { width: 100%; }
+    .service-icon { font-size: 2rem; margin-bottom: 20px; display: block; }
+    .service-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.04em; margin-bottom: 10px; }
+    .service-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.65; }
+
+    .why { background: var(--navy-mid); padding: 100px 48px; }
+    .why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; max-width: 1100px; margin: 0 auto; }
+    @media(max-width:768px){ .why-inner { grid-template-columns:1fr; gap:48px; } }
+    .why-points { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
+    .why-point { display: flex; gap: 20px; align-items: flex-start; }
+    .why-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: rgba(56,189,248,0.2); line-height: 1; min-width: 48px; }
+    .why-point h4 { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+    .why-point p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+    .why-quote { background: var(--navy); border: 1px solid rgba(56,189,248,0.15); border-left: 4px solid var(--cyan); padding: 36px; margin-bottom: 16px; }
+    .why-quote p { font-size: 1.05rem; line-height: 1.8; color: rgba(248,250,255,0.85); font-style: italic; margin-bottom: 16px; }
+    .why-quote-author { font-size: 0.8rem; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .areas { padding: 80px 48px; text-align: center; }
+    .areas-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 700px; margin: 40px auto 0; }
+    .area-pill { background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.2); color: var(--light); padding: 8px 20px; border-radius: 100px; font-size: 0.875rem; font-weight: 500; }
+
+    .contact { background: var(--navy-mid); padding: 100px 48px; }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1000px; margin: 0 auto; }
+    @media(max-width:768px){ .contact-inner { grid-template-columns:1fr; gap:48px; } }
+    .contact-details { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+    .contact-row { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-icon { width: 44px; height: 44px; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.25); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-row h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+    .contact-row a, .contact-row p { color: var(--white); text-decoration: none; font-weight: 500; font-size: 1rem; transition: color 0.2s; }
+    .contact-row a:hover { color: var(--cyan); }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .contact-form input, .contact-form textarea, .contact-form select {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(56,189,248,0.15);
+      color: var(--white); padding: 14px 16px; border-radius: 3px;
+      font-family: 'Outfit', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color: var(--cyan); }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--gray); }
+    .contact-form select option { background: var(--navy-mid); }
+    .contact-form textarea { min-height: 120px; resize: vertical; }
+    .contact-form button {
+      background: var(--cyan); color: var(--navy); border: none; padding: 16px; border-radius: 3px;
+      font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+    }
+    .contact-form button:hover { background: var(--white); transform: translateY(-1px); }
+
+    footer {
+      background: #060e1a; border-top: 1px solid rgba(56,189,248,0.1);
+      padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    footer p { color: var(--gray); font-size: 0.85rem; }
+    footer strong { color: var(--white); }
+    .cert-badge { background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.2); color: var(--cyan); padding: 4px 12px; border-radius: 3px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: inline-block; margin-left: 8px; }
+
+    .fade-up { opacity:0; transform:translateY(32px); transition:opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+
+    @media(max-width:600px){
+      nav { padding:14px 20px; }
+      .hero { padding:100px 20px 60px; }
+      .section, .why, .areas, .contact { padding:70px 20px; }
+      .stats { padding:40px 20px; }
+      footer { padding:24px 20px; flex-direction:column; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Mike's <span>Restoration</span></div>
+  <a href="tel:9855196064" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Houma & Bayou Region, Louisiana</div>
+    <h1>We Do It<span class="accent">Right.</span></h1>
+    <p>Owner-operated restoration and cleaning serving South Louisiana for over 25 years. Water damage, mold, carpet, tile — Mike handles it all with certified expertise and a personal touch you won't find anywhere else.</p>
+    <div class="hero-btns">
+      <a href="tel:9855196064" class="btn-primary">📞 985-519-6064</a>
+      <a href="#contact" class="btn-ghost">Free Estimate</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats fade-up">
+  <div><div class="stat-num">25+</div><div class="stat-label">Years Experience</div></div>
+  <div><div class="stat-num">2nd</div><div class="stat-label">Generation Owner</div></div>
+  <div><div class="stat-num">10+</div><div class="stat-label">Service Areas</div></div>
+  <div><div class="stat-num">IICRC</div><div class="stat-label">Certified</div></div>
+</div>
+
+<section class="section" id="services">
+  <div class="fade-up">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Full Restoration &<br/>Cleaning Services</h2>
+    <p class="section-sub">From emergency water damage to deep carpet cleaning — Mike brings over two decades of certified expertise to every job.</p>
+  </div>
+  <div class="services-grid fade-up">
+    <div class="service-card"><span class="service-icon">💧</span><h3>Water Damage Cleanup</h3><p>Fast response to flooding, pipe bursts, and storm damage. We extract, dry, and restore your property before mold sets in.</p></div>
+    <div class="service-card"><span class="service-icon">🦠</span><h3>Mold Remediation</h3><p>Licensed mold remediation to safely remove and prevent mold growth. EPA certified and fully compliant with Louisiana state requirements.</p></div>
+    <div class="service-card"><span class="service-icon">🪣</span><h3>Carpet & Rug Cleaning</h3><p>Deep steam cleaning that removes embedded dirt, stains, allergens and odors. Mike saves carpets others say need replacing.</p></div>
+    <div class="service-card"><span class="service-icon">🔲</span><h3>Tile & Grout Cleaning</h3><p>Professional-grade restoration that brings back the original look of your floors, showers, and surfaces without harsh chemicals.</p></div>
+    <div class="service-card"><span class="service-icon">🛋️</span><h3>Upholstery Cleaning</h3><p>Safe, effective cleaning for sofas, chairs, and furniture. Removes stains, odors, and allergens from any fabric type.</p></div>
+    <div class="service-card"><span class="service-icon">🏚️</span><h3>Disaster Restoration</h3><p>Full property restoration after floods, leaks, and storms. We work with insurance and get your home back to normal fast.</p></div>
+  </div>
+</section>
+
+<section class="why" id="about">
+  <div class="why-inner">
+    <div class="fade-up">
+      <div class="section-tag">Why Mike's</div>
+      <h2 class="section-title">Owner On<br/>Every Job</h2>
+      <p style="color:var(--gray);line-height:1.7;font-size:0.95rem;">You're not getting a crew with no accountability. Mike shows up personally, every single time.</p>
+      <div class="why-points">
+        <div class="why-point"><div class="why-num">01</div><div><h4>Certified & Licensed</h4><p>IICRC certified, EPA Lead-Safe, LA Mold Remediation licensed. Every certification required to do the job right.</p></div></div>
+        <div class="why-point"><div class="why-num">02</div><div><h4>25+ Years Experience</h4><p>Second generation owner. Mike learned from his father and has spent decades mastering every restoration technique.</p></div></div>
+        <div class="why-point"><div class="why-num">03</div><div><h4>State-of-the-Art Equipment</h4><p>Mike travels the country attending trade shows to stay current with the latest tools and cleaning technology.</p></div></div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="why-quote"><p>"Mike made heavily soiled carpet at my rental properties look like new! Very reasonably priced and saved me thousands in carpet replacement!"</p><div class="why-quote-author">— Jason S., Verified Customer</div></div>
+      <div class="why-quote"><p>"You won't find a more qualified company. He uses high-end equipment and knows all the new techniques to give you the best results."</p><div class="why-quote-author">— Melanie R., Verified Customer</div></div>
+      <div class="why-quote"><p>"Mike cleaned our area rugs. He is extremely professional and detail-oriented. I would recommend him hands down!"</p><div class="why-quote-author">— Stacy L., Verified Customer</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="areas fade-up">
+  <div class="section-tag">Service Area</div>
+  <h2 class="section-title">Proudly Serving South Louisiana</h2>
+  <div class="areas-grid">
+    <div class="area-pill">Houma, LA</div>
+    <div class="area-pill">Thibodaux, LA</div>
+    <div class="area-pill">Morgan City, LA</div>
+    <div class="area-pill">Gray, LA</div>
+    <div class="area-pill">Bayou Cane, LA</div>
+    <div class="area-pill">Raceland, LA</div>
+    <div class="area-pill">Amelia, LA</div>
+    <div class="area-pill">Berwick, LA</div>
+    <div class="area-pill">Patterson, LA</div>
+    <div class="area-pill">Bayou Vista, LA</div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="fade-up">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Request a<br/>Free Estimate</h2>
+      <p style="color:var(--gray);line-height:1.7;font-size:0.95rem;margin-bottom:8px;">Call Mike directly or fill out the form. Fast response — especially for emergency water damage and mold.</p>
+      <div class="contact-details">
+        <div class="contact-row"><div class="contact-icon">📞</div><div><h4>Phone</h4><a href="tel:9855196064">985-519-6064</a></div></div>
+        <div class="contact-row"><div class="contact-icon">✉️</div><div><h4>Email</h4><a href="mailto:info@mikedoesitright.com">info@mikedoesitright.com</a></div></div>
+        <div class="contact-row"><div class="contact-icon">📍</div><div><h4>Based In</h4><p>Houma, LA — Serving the Bayou Region</p></div></div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <input type="text" placeholder="Your Name" required/>
+        <input type="tel" placeholder="Phone Number" required/>
+        <input type="email" placeholder="Email Address"/>
+        <select><option value="" disabled selected>Select a Service</option><option>Water Damage Cleanup</option><option>Mold Remediation</option><option>Carpet & Rug Cleaning</option><option>Tile & Grout Cleaning</option><option>Upholstery Cleaning</option><option>Disaster Restoration</option><option>Other</option></select>
+        <textarea placeholder="Tell us about your situation..."></textarea>
+        <button type="submit">Send My Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Mike's Restoration Cleaning LLC</strong> · Houma, LA · 985-519-6064 · © 2026</p>
+  <div>
+    <span class="cert-badge">IICRC</span>
+    <span class="cert-badge">EPA Certified</span>
+    <span class="cert-badge">LA Licensed</span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior:'smooth' });
+    });
+  });
+
+  function handleForm(e) {
+    e.preventDefault();
+    e.target.innerHTML = '<div style="text-align:center;padding:60px 20px;"><div style="font-family:Bebas Neue,sans-serif;font-size:3rem;letter-spacing:0.05em;color:#38bdf8;margin-bottom:12px;">REQUEST SENT!</div><p style="color:#8a9bb5;">Mike will be in touch shortly.</p></div>';
+  }
+</script>
+</body>
+</html>
